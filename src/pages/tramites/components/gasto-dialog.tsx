@@ -47,7 +47,8 @@ export function GastoDialog({ siniestroId, gasto, onClose, onCreated }: GastoDia
     const importeValido = parseAmount(importe);
     if (!fecha) siguientes.fecha = "Ingresá la fecha del gasto.";
     if (!descripcion.trim()) siguientes.descripcion = "Ingresá la descripción.";
-    if (importeValido === null || importeValido < 0) siguientes.importe = "Ingresá un importe válido.";
+    if (importeValido === null || importeValido < 0)
+      siguientes.importe = "El importe debe ser un número igual o mayor que cero.";
     if (reintegrado.trim() && (reintegradoNum < 0 || reintegradoNum > importeNum))
       siguientes.reintegrado = "No puede superar el importe del gasto.";
     if (reintegraAlgo && !fechaReintegro) siguientes.fechaReintegro = "Indicá la fecha de reintegro.";
